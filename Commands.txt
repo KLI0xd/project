@@ -1,0 +1,15 @@
+python -m venv .venv 
+
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+.\.venv\Scripts\Activate.ps1
+
+pip install django
+
+django-admin startproject nazev (NAZEV SI TAM DEJTE SVUJ)
+
+python manage.py runserver
+
+python manage.py startapp nazev (NAZEV SI TAM DEJTE SVUJ)
+
+

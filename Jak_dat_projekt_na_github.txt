@@ -1,0 +1,80 @@
+Jak nahrát Django projekt na GitHub a přidávat změny
+
+Generace ssh-klice:
+ssh-keygen -t ed25519 -C "your_email@example.com"
+
+obsah souboru ~/.ssh/id_ed25519.pub davame na GitHub
+
+1. Inicializace repozitáře (pouze poprvé)
+Pokud váš projekt ještě není Git repozitář:
+
+git init
+
+1.5 Přidání .gitignore a requirements.txt
+Pro vytvoření souboru requirements.txt se v příkazovém řádku použije příkaz:
+
+pip freeze > requirements.txt
+
+Co by v repozitáři nemělo být?
+
+Stručně řečeno – nic navíc.
+
+	složky __pycache__ a jejich obsah
+
+	konfigurační soubory IDE, např. složka .idea nebo ekvivalenty pro jiné editory
+
+	soubor se standardní databází db.sqlite3
+
+Všechny tyto soubory a složky je nutné zapsat do .gitignore:
+
+__pycache__/
+.venv/
+/db.sqlite3
+.idea/
+.vscode/
+.env
+
+Přidání všech souborů do sledování:
+
+git add .
+
+
+Vytvoření prvního commitu:
+
+git commit -m "initial commit"
+
+
+2. Propojení s GitHub repozitářem
+Na GitHubu vytvořte nový repozitář a zkopírujte jeho adresu(napr. git@github.com:SofieBorodkina/Django_JCA5_st.git)
+
+Pak nastavte vzdálený repozitář (origin):
+
+git remote add origin <adresa-repozitáře>
+
+
+Přejmenujte větev na main/master (rozdil neni, jen se tomu nekde rika master a nekde main):
+
+git branch -M master
+
+
+3. První nahrání projektu na GitHub
+
+git push -u origin master
+
+
+4. Jak přidávat změny
+Kdykoli změníte kód, postupujte:
+1. Přidání změn:
+
+   git add .
+
+
+2. Commit se zprávou (popis změny):
+
+   git commit -m "Popis provedených změn"
+
+
+3. Odeslání na GitHub:
+
+   git push
+

@@ -1,0 +1,37 @@
+Jak znovu zprovoznit Django projekt z GitHubu
+
+Pokud smažete projekt ze svého počítače nebo chcete pracovat na jiném počítači, postupujte následovně:
+
+
+1. Naklonování projektu z GitHubu
+Stáhnete celý projekt z repozitáře:
+
+git clone <adresa-repozitáře>
+cd <název-složky-projektu>
+
+
+2. Vytvoření virtuálního prostředí
+Virtuální prostředí slouží k instalaci knihoven jen pro tento projekt:
+
+python -m venv .venv
+
+Aktivace prostředí pro Windows: 
+  .\.venv\Scripts\Activate.ps1
+
+
+3. Instalace potřebných knihoven
+Nainstaluje všechny balíčky z requirements.txt:
+
+pip install -r requirements.txt
+
+
+4. Vytvoření databáze
+Protože databáze db.sqlite3 není uložena v GitHubu, musíte ji vytvořit znovu pomocí migrací:
+
+python manage.py migrate
+
+
+5. Spuštění serveru
+
+python manage.py runserver
+
