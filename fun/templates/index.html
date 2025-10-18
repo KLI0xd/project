@@ -1,13 +1,18 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>super cool name</template>
+    <title>super cool name</title>
+    <link href="{% static 'something.css' %}" rel="stylesheet">
 </head>
 <body>
     <h1>my first template!!!!</h1>
     {{ jmeno }}
     {{ barva }}
+    <img src="{% static 'cat.avif' %}">
+
+    <h2>ahoj todle je moje stranka</h2>
 </body>
 </html>

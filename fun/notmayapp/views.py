@@ -10,7 +10,7 @@ def main(request: HttpRequest) -> HttpRequest:
     })
 
 def backup(request: HttpRequest) -> HttpRequest:
-    return HttpResponse("hai welcome to the app °.°!")
+    return request(request,'pozdrav.html')
 
 def article_main(request: HttpRequest) -> HttpResponse:
     return HttpResponse("Tohle je hlavni article.")
@@ -26,4 +26,4 @@ def article(request: HttpRequest,article_id: int,name: str) -> HttpResponse:
 
 
 def article_uniq(request):
-    return HttpResponse("Tohle je unikatni clanek")   
+    return HttpResponse("Tohle je unikatni clanek")
